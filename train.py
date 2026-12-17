@@ -7,14 +7,13 @@ from pathlib import Path
 
 import joblib
 from sklearn.datasets import fetch_california_housing
-from sklearn.ensemble import RandomForestRegressor
+from sklearn.ensemble import GradientBoostingRegressor
 from sklearn.metrics import mean_absolute_error, r2_score
 from sklearn.model_selection import train_test_split
 
 MODEL_DIR = Path(__file__).resolve().parent / "model"
 MODEL_PATH = MODEL_DIR / "model.joblib"
 
-# Order of features the model expects (same order as the sklearn dataset)
 FEATURES = [
     "MedInc", "HouseAge", "AveRooms", "AveBedrms",
     "Population", "AveOccup", "Latitude", "Longitude",
@@ -30,9 +29,9 @@ def main() -> None:
         X, y, test_size=0.2, random_state=42
     )
 
-    # Kept fairly small so the Docker build is quick and the image stays light
-    model = RandomForestRegressor(
-        n_estimators=50, max_depth=15, n_jobs=-1, random_state=42
+    # v2: Gradient Boosting instead of Random Forest
+    model = GradientBoostingRegressor(
+        n_estimators=300, max_depth=5, learning_rate=0.1, random_state=42
     )
     model.fit(X_train, y_train)
 
