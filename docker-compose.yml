@@ -1,0 +1,18 @@
+services:
+  api:
+    build: .
+    image: house-price-app:v1
+    container_name: house-price-api
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+    restart: unless-stopped
+    # ---- Security hardening ----
+    read_only: true            # container filesystem cannot be modified
+    tmpfs:
+      - /tmp                   # writable scratch space only
+    cap_drop:
+      - ALL                    # drop all Linux capabilities
+    security_opt:
+      - no-new-privileges:true # block privilege escalation
